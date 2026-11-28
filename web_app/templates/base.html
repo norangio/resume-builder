@@ -7,48 +7,70 @@
   <link rel="icon" href="https://norangio.dev/shared/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://norangio.dev/shared/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="https://norangio.dev/shared/brand/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#060a10">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#edf1f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#060a10" media="(prefers-color-scheme: dark)">
     <!-- Shared norangio theme: single source of truth for type and tokens. -->
     <link rel="stylesheet" href="https://norangio.dev/shared/v1/theme.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Navy palette matching norangio.dev and the hub. The shared theme
-           (linked above) supplies type and the canonical tokens; colours are
-           overridden here. Dark only, like the homepage and hub. */
+        /* Console blue (2026-11-28): the shared theme supplies the light and dark
+           surfaces. Light values for this app's extra tokens are here; its dark navy
+           steps follow the OS. It was dark only until the apps were harmonized. */
         :root {
-            --bg-base: #060a10;
-            --bg-surface: #0a0f17;
-            --bg-surface-hover: #111926;
-            --bg-subtle: #060a10;
-            --border: #1c2738;
-            --border-strong: #26344a;
-            --border-subtle: #111926;
-            --text-primary: #e6edf6;
-            --text-secondary: #b8c4d4;
-            --text-muted: #8595ab;
-            --text-faint: #5b6b83;
-            --accent: #9fd4ff;
-            --accent-soft: rgba(74, 168, 255, 0.14);
-            --action: #4aa8ff;
-            --action-hover: #6bb8ff;
-            --on-action: #060a10;
-            --positive: #5ef0d2;
-            --warning: #fbbf24;
-            --danger: #f87171;
-            --positive-bg: rgba(94, 240, 210, 0.08);
-            --positive-border: rgba(94, 240, 210, 0.3);
-            --positive-text: #5ef0d2;
-            --warning-bg: rgba(251, 191, 36, 0.08);
-            --warning-border: rgba(251, 191, 36, 0.3);
-            --warning-text: #fcd34d;
-            --danger-bg: rgba(248, 113, 113, 0.08);
-            --danger-border: rgba(248, 113, 113, 0.35);
-            --danger-text: #fca5a5;
+            --action: #1f6fd1;
+            --action-hover: #1a5fb4;
+            --on-action: #ffffff;
+            --positive: #0f7a55;
+            --warning: #96590a;
+            --danger: #a62a21;
+            --positive-bg: rgba(15, 122, 85, 0.08);
+            --positive-border: rgba(15, 122, 85, 0.3);
+            --positive-text: #0f7a55;
+            --warning-bg: rgba(150, 89, 10, 0.08);
+            --warning-border: rgba(150, 89, 10, 0.3);
+            --warning-text: #96590a;
+            --danger-bg: rgba(166, 42, 33, 0.07);
+            --danger-border: rgba(166, 42, 33, 0.3);
+            --danger-text: #a62a21;
             --radius: 0;
             --radius-sm: 0;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-base: #060a10;
+                --bg-surface: #0a0f17;
+                --bg-surface-hover: #111926;
+                --bg-subtle: #060a10;
+                --border: #1c2738;
+                --border-strong: #26344a;
+                --border-subtle: #111926;
+                --text-primary: #e6edf6;
+                --text-secondary: #b8c4d4;
+                --text-muted: #8595ab;
+                --text-faint: #5b6b83;
+                --accent: #9fd4ff;
+                --accent-soft: rgba(74, 168, 255, 0.14);
+                --action: #4aa8ff;
+                --action-hover: #6bb8ff;
+                --on-action: #060a10;
+                --positive: #5ef0d2;
+                --warning: #fbbf24;
+                --danger: #f87171;
+                --positive-bg: rgba(94, 240, 210, 0.08);
+                --positive-border: rgba(94, 240, 210, 0.3);
+                --positive-text: #5ef0d2;
+                --warning-bg: rgba(251, 191, 36, 0.08);
+                --warning-border: rgba(251, 191, 36, 0.3);
+                --warning-text: #fcd34d;
+                --danger-bg: rgba(248, 113, 113, 0.08);
+                --danger-border: rgba(248, 113, 113, 0.35);
+                --danger-text: #fca5a5;
+                --radius: 0;
+                --radius-sm: 0;
+            }
         }
 
         body {
@@ -83,8 +105,8 @@
             width: 32px;
             height: 32px;
             border-radius: var(--radius-sm);
-            background: var(--action);
-            color: var(--bg-base);
+            background: #4aa8ff;
+            color: #060a10;
             display: inline-flex;
             align-items: center;
             justify-content: center;
