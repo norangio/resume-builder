@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   deploy:
@@ -16,7 +17,7 @@ jobs:
       group: deploy-production
       cancel-in-progress: false
     env:
-      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_HOST: ${{ secrets.VPS_TS_HOST }}
       VPS_USER: ${{ secrets.VPS_USER }}
       VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
       APP_DIR: /opt/resume-builder
@@ -28,6 +29,16 @@ jobs:
           test -n "$VPS_HOST"
           test -n "$VPS_USER"
           test -n "$VPS_SSH_KEY"
+
+      # Joins the tailnet as a throwaway tag:ci device. No stored secret: GitHub's
+      # identity token is exchanged for access (id-token: write above).
+      - name: Join Tailscale
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+          ping: ${{ secrets.VPS_TS_HOST }}
 
       - name: Configure SSH
         run: |
